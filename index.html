@@ -119,6 +119,65 @@
       border-radius: 99px;
     }
 
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    #input-search {
+      width: 100%;
+      padding: 0.6rem 2.4rem 0.6rem 2.2rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #1a1a2e;
+      background: #fafafa;
+    }
+
+    #input-search:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+      background: #fff;
+    }
+
+    #input-search::placeholder { color: #9ca3af; }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 0.6rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0.2rem;
+      line-height: 1;
+      display: none;
+    }
+
+    .btn-clear-search:hover { color: #6b7280; }
+
+    mark {
+      background: #fef08a;
+      color: inherit;
+      border-radius: 2px;
+      padding: 0 1px;
+    }
+
     .bookmark-list {
       display: flex;
       flex-direction: column;
@@ -260,6 +319,11 @@
         <h2>我的書籤</h2>
         <span class="count-badge" id="count">0</span>
       </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="input-search" placeholder="搜尋書籤標題…" autocomplete="off">
+        <button class="btn-clear-search" id="btn-clear-search" onclick="clearSearch()" title="清除搜尋">✕</button>
+      </div>
       <div class="bookmark-list" id="bookmark-list"></div>
     </div>
   </div>
@@ -285,10 +349,24 @@
       } catch { return null; }
     }
 
+    function highlight(text, query) {
+      if (!query) return escHtml(text);
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escHtml(text).replace(new RegExp(escaped.replace(/&amp;|&lt;|&gt;|&quot;/g, m => escHtml(m)), 'gi'),
+        m => `<mark>${m}</mark>`);
+    }
+
     function render() {
       const bookmarks = load();
-      const list = document.getElementById('bookmark-list');
-      document.getElementById('count').textContent = bookmarks.length;
+      const query = document.getElementById('input-search').value.trim().toLowerCase();
+      const list  = document.getElementById('bookmark-list');
+
+      const filtered = bookmarks.map((b, i) => ({ ...b, originalIndex: i }))
+        .filter(b => !query || b.title.toLowerCase().includes(query));
+
+      document.getElementById('count').textContent = query
+        ? `${filtered.length} / ${bookmarks.length}`
+        : bookmarks.length;
 
       if (bookmarks.length === 0) {
         list.innerHTML = `
@@ -299,22 +377,31 @@
         return;
       }
 
-      list.innerHTML = bookmarks.map((b, i) => {
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">🔎</div>
+            <p>找不到符合「${escHtml(query)}」的書籤</p>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(b => {
         const favicon = getFaviconUrl(b.url);
         const faviconEl = favicon
           ? `<img class="favicon" src="${favicon}" alt="" onerror="this.style.display='none'">`
           : '';
-        const safeTitle = escHtml(b.title);
+        const safeTitle = highlight(b.title, query);
         const safeUrl   = escHtml(b.url);
         return `
-          <div class="bookmark-item" id="item-${i}">
+          <div class="bookmark-item">
             ${faviconEl}
             <div class="bookmark-info">
-              <div class="bookmark-title" title="${safeTitle}">${safeTitle}</div>
+              <div class="bookmark-title" title="${escHtml(b.title)}">${safeTitle}</div>
               <div class="bookmark-url"   title="${safeUrl}">${safeUrl}</div>
             </div>
             <a class="btn-visit" href="${safeUrl}" target="_blank" rel="noopener noreferrer">開啟</a>
-            <button class="btn-delete" onclick="deleteBookmark(${i})" title="刪除">✕</button>
+            <button class="btn-delete" onclick="deleteBookmark(${b.originalIndex})" title="刪除">✕</button>
           </div>`;
       }).join('');
     }
@@ -364,6 +451,19 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
     }
+
+    function clearSearch() {
+      const el = document.getElementById('input-search');
+      el.value = '';
+      el.focus();
+      document.getElementById('btn-clear-search').style.display = 'none';
+      render();
+    }
+
+    document.getElementById('input-search').addEventListener('input', function () {
+      document.getElementById('btn-clear-search').style.display = this.value ? 'block' : 'none';
+      render();
+    });
 
     document.getElementById('input-url').addEventListener('keydown', e => {
       if (e.key === 'Enter') addBookmark();
