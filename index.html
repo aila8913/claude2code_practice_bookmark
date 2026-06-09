@@ -15,28 +15,11 @@
       padding: 2rem 1rem;
     }
 
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-    }
+    .container { max-width: 680px; margin: 0 auto; }
 
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    header h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      color: #4f46e5;
-      letter-spacing: -0.5px;
-    }
-
-    header p {
-      color: #6b7280;
-      margin-top: 0.4rem;
-      font-size: 0.95rem;
-    }
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: 2rem; font-weight: 700; color: #4f46e5; letter-spacing: -0.5px; }
+    header p  { color: #6b7280; margin-top: 0.4rem; font-size: 0.95rem; }
 
     .card {
       background: #fff;
@@ -46,19 +29,9 @@
     }
 
     .form-card { margin-bottom: 1.5rem; }
+    .form-card h2 { font-size: 1rem; font-weight: 600; color: #374151; margin-bottom: 1rem; }
 
-    .form-card h2 {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 1rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
+    .form-group { display: flex; flex-direction: column; gap: 0.75rem; }
 
     input[type="text"],
     input[type="url"] {
@@ -81,48 +54,87 @@
 
     input::placeholder { color: #9ca3af; }
 
-    .btn-add {
-      width: 100%;
-      padding: 0.7rem;
-      background: #4f46e5;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn-add:hover { background: #4338ca; }
-    .btn-add:active { transform: scale(0.98); }
-
-    .list-header {
+    /* ── Tag chip input ── */
+    .tag-input-wrap {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fafafa;
+      cursor: text;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-height: 42px;
     }
 
-    .list-header h2 {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #374151;
+    .tag-input-wrap:focus-within {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+      background: #fff;
     }
 
-    .count-badge {
-      background: #ede9fe;
-      color: #4f46e5;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.2rem 0.6rem;
+    .tag-input-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.88rem;
+      padding: 0.1rem 0;
+      flex: 1;
+      min-width: 120px;
+      box-shadow: none !important;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.55rem;
       border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      flex-shrink: 0;
     }
 
-    .search-wrap {
-      position: relative;
-      margin-bottom: 1rem;
+    .chip-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      font-size: 0.7rem;
+      opacity: 0.6;
+      color: inherit;
     }
+
+    .chip-remove:hover { opacity: 1; }
+
+    /* ── Tag filter bar ── */
+    .tag-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .filter-chip {
+      padding: 0.28rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-chip:hover { border-color: #c7d2fe; color: #4f46e5; }
+    .filter-chip.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+    /* ── Search ── */
+    .search-wrap { position: relative; margin-bottom: 1rem; }
 
     .search-icon {
       position: absolute;
@@ -171,29 +183,37 @@
 
     .btn-clear-search:hover { color: #6b7280; }
 
-    mark {
-      background: #fef08a;
-      color: inherit;
-      border-radius: 2px;
-      padding: 0 1px;
-    }
+    mark { background: #fef08a; color: inherit; border-radius: 2px; padding: 0 1px; }
 
-    .bookmark-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .bookmark-item {
+    /* ── List header ── */
+    .list-header {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      padding: 0.85rem 1rem;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .list-header h2 { font-size: 1rem; font-weight: 600; color: #374151; }
+
+    .count-badge {
+      background: #ede9fe;
+      color: #4f46e5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+    }
+
+    /* ── Bookmark list ── */
+    .bookmark-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .bookmark-item {
       border: 1.5px solid #f3f4f6;
       border-radius: 12px;
       background: #fafafa;
       transition: border-color 0.2s, box-shadow 0.2s;
       animation: slideIn 0.2s ease;
+      overflow: hidden;
     }
 
     @keyframes slideIn {
@@ -201,23 +221,19 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    .bookmark-item:hover {
-      border-color: #e0e7ff;
-      box-shadow: 0 2px 8px rgba(79,70,229,0.08);
+    .bookmark-item:hover { border-color: #e0e7ff; box-shadow: 0 2px 8px rgba(79,70,229,0.08); }
+    .bookmark-item.editing { border-color: #c7d2fe; box-shadow: 0 0 0 3px rgba(79,70,229,0.08); }
+
+    .bookmark-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
     }
 
-    .favicon {
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      object-fit: contain;
-    }
+    .favicon { width: 22px; height: 22px; border-radius: 4px; flex-shrink: 0; object-fit: contain; }
 
-    .bookmark-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .bookmark-info { flex: 1; min-width: 0; }
 
     .bookmark-title {
       font-weight: 600;
@@ -237,6 +253,8 @@
       margin-top: 1px;
     }
 
+    .bookmark-tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+
     .btn-visit {
       padding: 0.35rem 0.75rem;
       background: #ede9fe;
@@ -253,6 +271,21 @@
 
     .btn-visit:hover { background: #ddd6fe; }
 
+    .btn-edit {
+      padding: 0.35rem 0.6rem;
+      background: #f3f4f6;
+      color: #6b7280;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+      line-height: 1;
+    }
+
+    .btn-edit:hover { background: #e0e7ff; color: #4f46e5; }
+
     .btn-delete {
       padding: 0.35rem 0.6rem;
       background: #fee2e2;
@@ -268,15 +301,75 @@
 
     .btn-delete:hover { background: #fecaca; }
 
-    .empty-state {
-      text-align: center;
-      padding: 2.5rem 1rem;
-      color: #9ca3af;
+    /* ── Inline edit form ── */
+    .edit-form {
+      padding: 1rem;
+      border-top: 1.5px solid #e0e7ff;
+      background: #f8f7ff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
     }
 
+    .edit-form input[type="text"],
+    .edit-form input[type="url"] {
+      font-size: 0.88rem;
+      padding: 0.5rem 0.75rem;
+    }
+
+    .edit-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+
+    .btn-save {
+      padding: 0.4rem 1rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-save:hover { background: #4338ca; }
+
+    .btn-cancel {
+      padding: 0.4rem 0.9rem;
+      background: #f3f4f6;
+      color: #6b7280;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-cancel:hover { background: #e5e7eb; }
+
+    /* ── Empty state ── */
+    .empty-state { text-align: center; padding: 2.5rem 1rem; color: #9ca3af; }
     .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
     .empty-state p { font-size: 0.9rem; }
 
+    /* ── Add button ── */
+    .btn-add {
+      width: 100%;
+      padding: 0.7rem;
+      background: #4f46e5;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-add:hover  { background: #4338ca; }
+    .btn-add:active { transform: scale(0.98); }
+
+    /* ── Toast ── */
     .toast {
       position: fixed;
       bottom: 1.5rem;
@@ -310,6 +403,10 @@
       <div class="form-group">
         <input type="text" id="input-title" placeholder="標題（例：GitHub）" autocomplete="off">
         <input type="url"  id="input-url"   placeholder="網址（例：https://github.com）" autocomplete="off">
+        <div class="tag-input-wrap" id="form-tag-wrap" onclick="document.getElementById('input-tag-text').focus()">
+          <div id="form-tag-chips" style="display:contents"></div>
+          <input type="text" id="input-tag-text" placeholder="新增標籤（Enter 或逗號確認）" autocomplete="off">
+        </div>
         <button class="btn-add" onclick="addBookmark()">新增書籤</button>
       </div>
     </div>
@@ -319,6 +416,7 @@
         <h2>我的書籤</h2>
         <span class="count-badge" id="count">0</span>
       </div>
+      <div class="tag-filter-bar" id="tag-filter-bar"></div>
       <div class="search-wrap">
         <span class="search-icon">🔍</span>
         <input type="text" id="input-search" placeholder="搜尋書籤標題…" autocomplete="off">
@@ -333,114 +431,290 @@
   <script>
     const STORAGE_KEY = 'bookmarks_v1';
 
+    // ── State ──
+    let formTags  = [];   // tags in the add form
+    let editTags  = [];   // tags in the inline edit form
+    let activeTag = null; // tag filter (null = all)
+    let editingIndex = -1;
+
+    // ── Tag colour palette ──
+    const PALETTE = [
+      { bg: '#dbeafe', fg: '#1d4ed8' },
+      { bg: '#dcfce7', fg: '#15803d' },
+      { bg: '#ede9fe', fg: '#6d28d9' },
+      { bg: '#ffedd5', fg: '#c2410c' },
+      { bg: '#fce7f3', fg: '#be185d' },
+      { bg: '#e0f2fe', fg: '#0369a1' },
+      { bg: '#fef9c3', fg: '#854d0e' },
+      { bg: '#f0fdf4', fg: '#166534' },
+    ];
+
+    function tagColor(tag) {
+      let h = 0;
+      for (let i = 0; i < tag.length; i++) h = (h * 31 + tag.charCodeAt(i)) >>> 0;
+      return PALETTE[h % PALETTE.length];
+    }
+
+    function chipHtml(tag, onRemove) {
+      const { bg, fg } = tagColor(tag);
+      return `<span class="chip" style="background:${bg};color:${fg}">${escHtml(tag)}` +
+        (onRemove ? `<button class="chip-remove" onclick="${onRemove}" title="移除">✕</button>` : '') +
+        `</span>`;
+    }
+
+    // ── Storage ──
     function load() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-      catch { return []; }
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        // migrate old single-category format
+        return data.map(b => {
+          if (!Array.isArray(b.tags)) {
+            b.tags = b.category ? [b.category] : [];
+            delete b.category;
+          }
+          return b;
+        });
+      } catch { return []; }
     }
 
     function save(bookmarks) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(bookmarks));
     }
 
-    function getFaviconUrl(url) {
-      try {
-        const { origin } = new URL(url);
-        return `https://www.google.com/s2/favicons?domain=${origin}&sz=32`;
-      } catch { return null; }
+    // ── Form tag chips ──
+    function renderFormTags() {
+      document.getElementById('form-tag-chips').innerHTML =
+        formTags.map((t, i) => chipHtml(t, `removeFormTag(${i})`)).join('');
+      const ph = formTags.length ? '' : '新增標籤（Enter 或逗號確認）';
+      document.getElementById('input-tag-text').placeholder = ph;
     }
 
+    function addFormTag(raw) {
+      const tag = raw.trim();
+      if (tag && !formTags.includes(tag)) { formTags.push(tag); renderFormTags(); }
+    }
+
+    function removeFormTag(i) { formTags.splice(i, 1); renderFormTags(); }
+
+    // ── Edit tag chips ──
+    function renderEditTags() {
+      document.getElementById('edit-tag-chips').innerHTML =
+        editTags.map((t, i) => chipHtml(t, `removeEditTag(${i})`)).join('');
+      const ph = editTags.length ? '' : '新增標籤（Enter 或逗號確認）';
+      document.getElementById('input-edit-tag-text').placeholder = ph;
+    }
+
+    function addEditTag(raw) {
+      const tag = raw.trim();
+      if (tag && !editTags.includes(tag)) { editTags.push(tag); renderEditTags(); }
+    }
+
+    function removeEditTag(i) { editTags.splice(i, 1); renderEditTags(); }
+
+    // ── Tag filter bar ──
+    function renderTagFilterBar(bookmarks) {
+      const allTags = [...new Set(bookmarks.flatMap(b => b.tags))].sort((a, b) => a.localeCompare(b, 'zh-TW'));
+      const bar = document.getElementById('tag-filter-bar');
+      if (allTags.length === 0) { bar.innerHTML = ''; return; }
+
+      bar.innerHTML = [
+        `<button class="filter-chip${activeTag === null ? ' active' : ''}" onclick="setTagFilter(null)">全部</button>`,
+        ...allTags.map(t => {
+          const { bg, fg } = tagColor(t);
+          const style = activeTag === t ? `background:${bg};border-color:${bg};color:${fg}` : '';
+          const cls   = activeTag === t ? ' active' : '';
+          return `<button class="filter-chip${cls}" style="${style}" onclick="setTagFilter('${escHtml(t)}')">${escHtml(t)}</button>`;
+        })
+      ].join('');
+    }
+
+    function setTagFilter(tag) {
+      activeTag = tag;
+      render();
+    }
+
+    // ── Highlight ──
     function highlight(text, query) {
       if (!query) return escHtml(text);
-      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return escHtml(text).replace(new RegExp(escaped.replace(/&amp;|&lt;|&gt;|&quot;/g, m => escHtml(m)), 'gi'),
-        m => `<mark>${m}</mark>`);
+      const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return escHtml(text).replace(new RegExp(esc, 'gi'), m => `<mark>${m}</mark>`);
     }
 
+    // ── Render ──
     function render() {
       const bookmarks = load();
       const query = document.getElementById('input-search').value.trim().toLowerCase();
-      const list  = document.getElementById('bookmark-list');
 
-      const filtered = bookmarks.map((b, i) => ({ ...b, originalIndex: i }))
-        .filter(b => !query || b.title.toLowerCase().includes(query));
+      let filtered = bookmarks.map((b, i) => ({ ...b, originalIndex: i }));
+      if (activeTag)  filtered = filtered.filter(b => b.tags.includes(activeTag));
+      if (query)      filtered = filtered.filter(b => b.title.toLowerCase().includes(query));
 
-      document.getElementById('count').textContent = query
-        ? `${filtered.length} / ${bookmarks.length}`
-        : bookmarks.length;
+      document.getElementById('count').textContent =
+        (activeTag || query) ? `${filtered.length} / ${bookmarks.length}` : bookmarks.length;
+
+      renderTagFilterBar(bookmarks);
+
+      const list = document.getElementById('bookmark-list');
 
       if (bookmarks.length === 0) {
-        list.innerHTML = `
-          <div class="empty-state">
-            <div class="icon">🔖</div>
-            <p>還沒有書籤，新增你的第一個吧！</p>
-          </div>`;
+        list.innerHTML = `<div class="empty-state"><div class="icon">🔖</div><p>還沒有書籤，新增你的第一個吧！</p></div>`;
         return;
       }
-
       if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="empty-state">
-            <div class="icon">🔎</div>
-            <p>找不到符合「${escHtml(query)}」的書籤</p>
-          </div>`;
+        list.innerHTML = `<div class="empty-state"><div class="icon">🔎</div><p>找不到符合的書籤</p></div>`;
         return;
       }
 
       list.innerHTML = filtered.map(b => {
-        const favicon = getFaviconUrl(b.url);
-        const faviconEl = favicon
-          ? `<img class="favicon" src="${favicon}" alt="" onerror="this.style.display='none'">`
-          : '';
+        const favicon   = getFaviconUrl(b.url);
+        const faviconEl = favicon ? `<img class="favicon" src="${favicon}" alt="" onerror="this.style.display='none'">` : '';
         const safeTitle = highlight(b.title, query);
         const safeUrl   = escHtml(b.url);
-        return `
-          <div class="bookmark-item">
+        const tagsHtml  = b.tags.length ? `<div class="bookmark-tags">${b.tags.map(t => chipHtml(t, '')).join('')}</div>` : '';
+
+        const isEditing = b.originalIndex === editingIndex;
+
+        const row = `
+          <div class="bookmark-row">
             ${faviconEl}
             <div class="bookmark-info">
               <div class="bookmark-title" title="${escHtml(b.title)}">${safeTitle}</div>
               <div class="bookmark-url"   title="${safeUrl}">${safeUrl}</div>
+              ${tagsHtml}
             </div>
             <a class="btn-visit" href="${safeUrl}" target="_blank" rel="noopener noreferrer">開啟</a>
+            <button class="btn-edit"   onclick="startEdit(${b.originalIndex})" title="編輯">✎</button>
             <button class="btn-delete" onclick="deleteBookmark(${b.originalIndex})" title="刪除">✕</button>
           </div>`;
+
+        const editForm = isEditing ? `
+          <div class="edit-form">
+            <input type="text" id="edit-input-title" value="${escHtml(b.title)}" placeholder="標題">
+            <input type="url"  id="edit-input-url"   value="${escHtml(b.url)}"   placeholder="網址">
+            <div class="tag-input-wrap" onclick="document.getElementById('input-edit-tag-text').focus()">
+              <div id="edit-tag-chips" style="display:contents"></div>
+              <input type="text" id="input-edit-tag-text" placeholder="" autocomplete="off">
+            </div>
+            <div class="edit-actions">
+              <button class="btn-cancel" onclick="cancelEdit()">取消</button>
+              <button class="btn-save"   onclick="saveEdit(${b.originalIndex})">儲存</button>
+            </div>
+          </div>` : '';
+
+        return `<div class="bookmark-item${isEditing ? ' editing' : ''}">${row}${editForm}</div>`;
       }).join('');
+
+      // If inline edit is open, wire up its tag input and populate editTags
+      if (editingIndex !== -1 && document.getElementById('edit-tag-chips')) {
+        renderEditTags();
+        const editTagInput = document.getElementById('input-edit-tag-text');
+        editTagInput.addEventListener('keydown', handleEditTagKeydown);
+        editTagInput.addEventListener('blur', () => {
+          const v = editTagInput.value.trim();
+          if (v) { addEditTag(v); editTagInput.value = ''; }
+        });
+      }
     }
 
-    function escHtml(str) {
-      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    function handleEditTagKeydown(e) {
+      const input = e.target;
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        const parts = input.value.split(',');
+        parts.forEach(p => addEditTag(p));
+        input.value = '';
+      } else if (e.key === 'Backspace' && !input.value && editTags.length) {
+        editTags.pop();
+        renderEditTags();
+      }
     }
 
+    // ── Edit actions ──
+    function startEdit(index) {
+      editingIndex = index;
+      const bookmarks = load();
+      editTags = [...(bookmarks[index].tags || [])];
+      render();
+      // focus title after render
+      const titleEl = document.getElementById('edit-input-title');
+      if (titleEl) { titleEl.focus(); titleEl.select(); }
+    }
+
+    function cancelEdit() { editingIndex = -1; editTags = []; render(); }
+
+    function saveEdit(index) {
+      const titleEl = document.getElementById('edit-input-title');
+      const urlEl   = document.getElementById('edit-input-url');
+      const tagInputEl = document.getElementById('input-edit-tag-text');
+
+      const title = titleEl.value.trim();
+      const url   = urlEl.value.trim();
+      const pending = tagInputEl.value.trim();
+      if (pending) { pending.split(',').forEach(p => addEditTag(p)); tagInputEl.value = ''; }
+
+      if (!url) { showToast('請輸入網址'); urlEl.focus(); return; }
+      let normalizedUrl = url;
+      if (!/^https?:\/\//i.test(url)) normalizedUrl = 'https://' + url;
+      try { new URL(normalizedUrl); } catch { showToast('網址格式不正確'); return; }
+
+      const bookmarks = load();
+      bookmarks[index] = {
+        ...bookmarks[index],
+        title: title || normalizedUrl,
+        url:   normalizedUrl,
+        tags:  [...editTags],
+      };
+      save(bookmarks);
+      editingIndex = -1;
+      editTags = [];
+      render();
+      showToast('書籤已更新');
+    }
+
+    // ── CRUD ──
     function addBookmark() {
       const titleEl = document.getElementById('input-title');
       const urlEl   = document.getElementById('input-url');
-      const title   = titleEl.value.trim();
-      const url     = urlEl.value.trim();
+      const tagTextEl = document.getElementById('input-tag-text');
+
+      const title = titleEl.value.trim();
+      const url   = urlEl.value.trim();
+      const pending = tagTextEl.value.trim();
+      if (pending) { pending.split(',').forEach(p => addFormTag(p)); tagTextEl.value = ''; }
 
       if (!url) { showToast('請輸入網址'); urlEl.focus(); return; }
-
       let normalizedUrl = url;
       if (!/^https?:\/\//i.test(url)) normalizedUrl = 'https://' + url;
-
-      try { new URL(normalizedUrl); }
-      catch { showToast('網址格式不正確'); urlEl.focus(); return; }
+      try { new URL(normalizedUrl); } catch { showToast('網址格式不正確'); urlEl.focus(); return; }
 
       const bookmarks = load();
-      bookmarks.unshift({ title: title || normalizedUrl, url: normalizedUrl, addedAt: Date.now() });
+      bookmarks.unshift({ title: title || normalizedUrl, url: normalizedUrl, tags: [...formTags], addedAt: Date.now() });
       save(bookmarks);
-      render();
 
-      titleEl.value = '';
-      urlEl.value   = '';
+      titleEl.value = ''; urlEl.value = ''; tagTextEl.value = '';
+      formTags = []; renderFormTags();
       titleEl.focus();
+      render();
       showToast('書籤已新增');
     }
 
     function deleteBookmark(index) {
+      if (editingIndex === index) { editingIndex = -1; editTags = []; }
       const bookmarks = load();
       bookmarks.splice(index, 1);
       save(bookmarks);
       render();
       showToast('書籤已刪除');
+    }
+
+    // ── Utilities ──
+    function getFaviconUrl(url) {
+      try { const { origin } = new URL(url); return `https://www.google.com/s2/favicons?domain=${origin}&sz=32`; }
+      catch { return null; }
+    }
+
+    function escHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
     let toastTimer;
@@ -460,16 +734,39 @@
       render();
     }
 
+    // ── Event listeners ──
     document.getElementById('input-search').addEventListener('input', function () {
       document.getElementById('btn-clear-search').style.display = this.value ? 'block' : 'none';
       render();
     });
 
-    document.getElementById('input-url').addEventListener('keydown', e => {
-      if (e.key === 'Enter') addBookmark();
-    });
     document.getElementById('input-title').addEventListener('keydown', e => {
       if (e.key === 'Enter') document.getElementById('input-url').focus();
+    });
+
+    document.getElementById('input-url').addEventListener('keydown', e => {
+      if (e.key === 'Enter') document.getElementById('input-tag-text').focus();
+    });
+
+    document.getElementById('input-tag-text').addEventListener('keydown', e => {
+      const input = e.target;
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        if (input.value.trim()) {
+          input.value.split(',').forEach(p => addFormTag(p));
+          input.value = '';
+        } else if (e.key === 'Enter') {
+          addBookmark();
+        }
+      } else if (e.key === 'Backspace' && !input.value && formTags.length) {
+        formTags.pop();
+        renderFormTags();
+      }
+    });
+
+    document.getElementById('input-tag-text').addEventListener('blur', e => {
+      const v = e.target.value.trim();
+      if (v) { v.split(',').forEach(p => addFormTag(p)); e.target.value = ''; }
     });
 
     render();
